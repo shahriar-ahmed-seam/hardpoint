@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg-dark: #0a0b0d;
+  --bg-card: rgba(18, 22, 33, 0.7);
+  --bg-card-hover: rgba(26, 32, 47, 0.9);
+  --border-color: rgba(66, 220, 219, 0.15);
+  --border-color-active: rgba(66, 220, 219, 0.6);
+  
+  --neon-cyan: #00f2fe;
+  --neon-pink: #ff007f;
+  --neon-blue: #4facfe;
+  --neon-green: #00ffaa;
+  --neon-orange: #ff9f43;
+  --neon-red: #ff4757;
+  
+  --text-primary: #f5f6fa;
+  --text-secondary: #a0a5b5;
+  --text-muted: #686d7d;
+  
+  --font-title: 'Rajdhani', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  
+  --shadow-neon: 0 0 15px rgba(0, 242, 254, 0.35);
+  --shadow-pink: 0 0 15px rgba(255, 0, 127, 0.35);
+  --glass-effect: backdrop-filter: blur(12px) saturate(180%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-cyan) var(--bg-dark);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+  box-shadow: var(--shadow-neon);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes pulse-cyan {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.9);
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 71, 87, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.9);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-color-active);
+  background: var(--bg-card-hover);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Neon buttons */
+.btn-neon-cyan {
+  background: transparent;
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0, 242, 254, 0.2);
+}
+
+.btn-neon-cyan:hover:not(:disabled) {
+  background: var(--neon-cyan);
+  color: var(--bg-dark);
+  box-shadow: var(--shadow-neon);
+  transform: translateY(-2px);
+}
+
+.btn-neon-cyan:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-neon-cyan:disabled {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-neon-pink {
+  background: transparent;
+  color: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(255, 0, 127, 0.2);
+}
+
+.btn-neon-pink:hover:not(:disabled) {
+  background: var(--neon-pink);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-pink);
+  transform: translateY(-2px);
+}
+
+.btn-neon-pink:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Cyber Badge styles */
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-in-stock {
+  background: rgba(0, 255, 170, 0.15);
+  color: var(--neon-green);
+  border: 1px solid rgba(0, 255, 170, 0.3);
+}
+
+.badge-low-stock {
+  background: rgba(255, 159, 67, 0.15);
+  color: var(--neon-orange);
+  border: 1px solid rgba(255, 159, 67, 0.3);
+  animation: pulse-cyan 2s infinite;
+}
+
+.badge-out-of-stock {
+  background: rgba(255, 71, 87, 0.15);
+  color: var(--neon-red);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+  animation: pulse-red 2s infinite;
+}
